@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tom Honeylyth Lofranco's Portfolio</title>
+  <meta name="description"
+    content="Graphic Design & IT Portfolio of Tom Honeylyth Lofranco - Specializing in creative graphic design, photo composites, movie posters, product brochures, promotional banners, and personal memories." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- React 18 & ReactDOM UMD Libraries -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+</head>
+
+<body>
+  <!-- Ambient Parallax Landscape Wallpaper -->
+  <div class="bg-mesh-container">
+    <img src="images/site-bg.jpg" alt="Site Background" class="bg-cosmic-img" />
+    <div class="bg-overlay-gradient"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Header Navigation (Strictly HOME, GALLERY, ACHIEVEMENTS, CONTACTS) -->
+  <header>
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
+      <!-- Brand Logo -->
+      <a href="#home" onclick="switchPage('home'); return false;"
+        style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+        <div
+          style="width: 42px; height: 42px; border-radius: 12px; background: var(--gradient-brand); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-glow); color: #fff; font-weight: 800; font-size: 1.2rem;">
+          TL
+        </div>
+        <div>
+          <div
+            style="font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text-main);">
+            TOM HONEYLYTH LOFRANCO
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">
+            Information Technology Student
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Pills (HOME, GALLERY, CONTACTS) -->
+      <div class="glass-panel desktop-nav"
+        style="display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem; border-radius: var(--radius-full);">
+        <a href="#home" class="nav-pill-btn active" data-page="home"
+          onclick="switchPage('home'); return false;">Home</a>
+        <a href="#gallery" class="nav-pill-btn" data-page="gallery"
+          onclick="switchPage('gallery'); return false;">Gallery</a>
+        <a href="#contacts" class="nav-pill-btn" data-page="contacts"
+          onclick="switchPage('contacts'); return false;">Contacts</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-menu-toggle btn btn-secondary"
+        style="display: none; padding: 0.5rem 0.8rem; font-size: 1rem;">
+        ☰
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu">
+      <a href="#home" class="btn btn-secondary mobile-nav-btn" data-page="home"
+        onclick="switchPage('home'); return false;" style="text-align: left; text-decoration: none;">Home</a>
+      <a href="#gallery" class="btn btn-secondary mobile-nav-btn" data-page="gallery"
+        onclick="switchPage('gallery'); return false;" style="text-align: left; text-decoration: none;">Gallery</a>
+      <a href="#contacts" class="btn btn-secondary mobile-nav-btn" data-page="contacts"
+        onclick="switchPage('contacts'); return false;" style="text-align: left; text-decoration: none;">Contacts</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTINUOUS SCROLL CONTENT -->
+  <main style="position: relative; z-index: 10; padding-top: 5.5rem;">
+    <div class="container">
+
+      <!-- 1. HERO / HOME SECTION -->
+      <section id="section-home" class="page-section" style="padding: 3.5rem 0 4rem 0; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+          <!-- Centered Profile Picture with Orbiting Bubble Frame -->
+          <div style="position: relative; display: inline-block; margin-bottom: 2.5rem;">
+            <div id="react-profile-bubbles-mount"></div>
+            <div
+              style="position: relative; z-index: 2; width: min(340px, 75vw); height: min(340px, 75vw); border-radius: 50%; padding: 7px; background: linear-gradient(135deg, rgba(186, 230, 253, 0.9) 0%, rgba(56, 189, 248, 0.6) 50%, rgba(2, 132, 199, 0.9) 100%); box-shadow: 0 16px 45px rgba(2, 132, 199, 0.5); border: 2.5px solid rgba(186, 230, 253, 0.85); margin: 0 auto; overflow: hidden;">
+              <div style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--bg-card);">
+                <img src="images/profile.jpg" alt="Tom Honeylyth Lofranco"
+                  style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio -->
+          <h1 style="font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1rem;">
+            <span class="gradient-text">TOM HONEYLYTH LOFRANCO</span>
+          </h1>
+          <p
+            style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.7; max-width: 680px; margin: 0 auto 2.5rem auto;">
+            Hi, I'm <strong>TOM HONEYLYTH LOFRANCO</strong>, an Information Technology student passionate about graphic
+            design, visual branding,
+            and creative photo manipulation.
+          </p>
+
+          <!-- Action Buttons -->
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="#gallery" onclick="switchPage('gallery'); return false;" class="btn btn-primary">
+              Scroll Down To Explore ↓
+            </a>
+            <a href="#contacts" onclick="switchPage('contacts'); return false;" class="btn btn-secondary">
+              Get In Touch
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. GALLERY SECTION (CONTAINS ALL 4 GROUPS IN SEPARATE BOXES AS YOU SCROLL DOWN) -->
+      <section id="section-gallery" class="page-section" style="padding-top: 2rem;">
+        <div style="text-align: center; max-width: 650px; margin: 0 auto 3.5rem auto;">
+          <h2 style="font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1rem;">
+            My <span class="gradient-text">Gallery</span> Showcase
+          </h2>
+        </div>
+
+        <!-- GROUP 1 (BOX 1): GRAPHIC DESIGNS -->
+        <div class="content-box" style="border-color: rgba(56, 189, 248, 0.35);">
+          <div class="content-box-header">
+            <div>
+              <span class="badge"
+                style="margin-bottom: 0.5rem; background: rgba(2, 132, 199, 0.15); color: #38bdf8; border-color: #38bdf8;">
+                🎨 Graphic Designs Collection
+              </span>
+              <h3 style="font-size: 2rem; font-weight: 800;">Graphic Designs</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.35rem;">
+                Product infographics, brochures, promotional posters, cinematic movie artwork, and digital photo
+                composites.
+              </p>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600;">5 Items</span>
+          </div>
+
+          <!-- Graphic Designs Grid inside Box 1 -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+
+            <!-- 1. Crescent Firefly Fantasy Artwork -->
+            <div class="glass-card" style="overflow: hidden; cursor: pointer; display: flex; flex-direction: column;"
+              onclick="openModal('Crescent Firefly Fantasy Artwork', 'Digital Art & Photo Composite', 'Surreal digital photo composite depicting a girl seated on a glowing crescent moon surrounded by twinkling fireflies in a dark forest setting. Crafted with multi-layer lighting and particle effects.', 'Personal Art Project', '2026', 'Graphic Design, Digital Art, Photo Manipulation, Surrealism', 'images/design-crescent-fantasy.jpg')">
+              <div style="height: 250px; overflow: hidden; position: relative;">
+                <img src="images/design-crescent-fantasy.jpg" alt="Crescent Firefly Fantasy Artwork"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.75);">Digital
+                  Art</span>
+              </div>
+              <div
+                style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Crescent Firefly Fantasy
+                    Artwork</h4>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">Surreal digital photo
+                    composite featuring a girl on a luminous crescent moon with fireflies in a dark forest...</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#DigitalArt</span>
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#Surrealism</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. DELUSION Horror Movie Poster -->
+            <div class="glass-card" style="overflow: hidden; cursor: pointer; display: flex; flex-direction: column;"
+              onclick="openModal('DELUSION Horror Movie Poster Design', 'Graphic Designs & Poster', 'Cinematic horror movie poster design featuring dramatic photo manipulation, horror typography (\'Still Inside Your Mind\'), and atmospheric color grading.', 'Paypa & Friends Film Project', '2026', 'Graphic Design, Movie Poster, Photo Manipulation, Photoshop', 'images/design-delusion-poster.jpg')">
+              <div style="height: 250px; overflow: hidden; position: relative;">
+                <img src="images/design-delusion-poster.jpg" alt="Delusion Poster"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.75);">Movie
+                  Poster</span>
+              </div>
+              <div
+                style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">DELUSION Horror Movie Poster
+                  </h4>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">Cinematic dark red
+                    horror film poster design featuring dramatic photo manipulation and custom typography...</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#MoviePoster</span>
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#PhotoManipulation</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Special Honey Promotional Poster -->
+            <div class="glass-card" style="overflow: hidden; cursor: pointer; display: flex; flex-direction: column;"
+              onclick="openModal('Special Honey Promotional Poster', 'Graphic Designs & Advertising', 'Vibrant promotional poster for Honey Haven 100% organic raw honey. Combines warm honeycomb textures, dynamic 3D bee illustrations, and striking high-contrast typography.', 'Honey Haven Marketing', '2026', 'Graphic Design, Poster Design, Photoshop, Advertising', 'images/design-honey-poster.jpg')">
+              <div style="height: 250px; overflow: hidden; position: relative;">
+                <img src="images/design-honey-poster.jpg" alt="Honey Haven Promotional Poster"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.75);">Promotional
+                  Poster</span>
+              </div>
+              <div
+                style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Special Honey Promotional
+                    Poster</h4>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">Vibrant orange &
+                    yellow promotional poster featuring 100% organic raw honey jar and bold layout...</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#PosterDesign</span>
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#Photoshop</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Honey Haven Tri-Fold Brochure -->
+            <div class="glass-card" style="overflow: hidden; cursor: pointer; display: flex; flex-direction: column;"
+              onclick="openModal('Honey Haven Tri-Fold Product Brochure', 'Graphic Designs & Branding', 'Luxury black & gold tri-fold product brochure designed for Honey Haven organic honey. Features custom typography, brand storytelling (\'From Hive to Home\'), product highlights, and integrated contact details.', 'Honey Haven Brand Campaign', '2026', 'Graphic Design, Photoshop, Branding, Print & Brochure', 'images/design-honey-brochure.jpg')">
+              <div style="height: 250px; overflow: hidden; position: relative;">
+                <img src="images/design-honey-brochure.jpg" alt="Honey Haven Tri-Fold Brochure"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.75);">Brochure
+                  Design</span>
+              </div>
+              <div
+                style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Honey Haven Tri-Fold Product
+                    Brochure</h4>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">Luxury black & gold
+                    tri-fold brochure design featuring brand storytelling and product highlights...</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#Brochure</span>
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#Branding</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Honey Haven Brochure Design -->
+            <div class="glass-card" style="overflow: hidden; cursor: pointer; display: flex; flex-direction: column;"
+              onclick="openModal('Honey Haven Product Brochure Design', 'Graphic Designs & Infographic', 'Luxury black & gold product infographic spread for Honey Haven. Showcases brand health benefits (\'Boosts Immunity\', \'Rich in Antioxidants\'), honey selection (Wildflower, Dark Honey, Honeycomb, Ginger & Chili-Infused), and sizes.', 'Honey Haven Marketing Campaign', '2026', 'Graphic Design, Product Infographic, Photoshop, Branding', 'images/design-honey-selection.jpg')">
+              <div style="height: 250px; overflow: hidden; position: relative;">
+                <img src="images/design-honey-selection.jpg" alt="Honey Haven Product Brochure Design"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.75);">Brochure
+                  Design</span>
+              </div>
+              <div
+                style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">Honey Haven Selection
+                    of Products</h4>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">Luxury black & gold
+                    product infographic highlighting health benefits, honey varieties, and sizes...</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#Infographic</span>
+                  <span
+                    style="font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px;">#Branding</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- GROUP 2 (BOX 2): FRIENDSHIP MEMORIES -->
+        <div class="content-box" style="border-color: rgba(2, 132, 199, 0.45);">
+          <div class="content-box-header">
+            <div>
+              <span class="badge"
+                style="margin-bottom: 0.5rem; background: rgba(2, 132, 199, 0.15); color: #38bdf8; border-color: #38bdf8;">
+                💖 Friendship Memories
+              </span>
+              <h3 style="font-size: 2rem; font-weight: 800;">Friendship</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.35rem;">
+                Heartwarming captures of genuine laughter, warmth, and cherished moments shared together.
+              </p>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600;">Lifelong Friends</span>
+          </div>
+
+          <!-- Featured Glass Box inside Box 2 -->
+          <div class="glass-card" style="padding: 2rem; cursor: pointer;"
+            onclick="openModal('Friendship & Lifelong Memories', 'Friendship Showcase', 'A heartwarming photo capturing genuine laughter, joy, and cherished moments shared together with lifelong friends.', 'Personal Memories', '2026', 'Friendship, Memories, Connection, Lifelong Friends', 'images/friendship1.jpg')">
+            <div
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: center;">
+              <div style="border-radius: var(--radius-md); overflow: hidden; height: 360px; position: relative;">
+                <img src="images/friendship1.jpg" alt="Friendship Showcase"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.85);">Friendship</span>
+              </div>
+              <div>
+                <span class="badge" style="margin-bottom: 1rem;">Personal Memories</span>
+                <h4 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem;">Friendship & Lifelong Memories
+                </h4>
+                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem;">
+                  A heartwarming photo capturing genuine laughter, joy, and cherished moments shared together with
+                  wonderful lifelong friends.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROUP 3 (BOX 3): UNFORGETTABLE MEMORIES -->
+        <div class="content-box" style="border-color: rgba(217, 70, 239, 0.45);">
+          <div class="content-box-header">
+            <div>
+              <span class="badge"
+                style="margin-bottom: 0.5rem; background: rgba(217, 70, 239, 0.15); color: #e879f9; border-color: #e879f9;">
+                ✨ Unforgettable Memories
+              </span>
+              <h3 style="font-size: 2rem; font-weight: 800;">Unforgettable Memories</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.35rem;">
+                Unforgettable party night out with great friends, lights, and music.
+              </p>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600;">Girls Having Fun</span>
+          </div>
+
+          <!-- Featured Glass Box inside Box 3 -->
+          <div class="glass-card" style="padding: 2rem; cursor: pointer;"
+            onclick="openModal('Unforgettable Memories', 'Friendship & Celebration', 'Unforgettable birthday party night out celebrating Maxzene with great friends, music, glowing lights, and joyful moments.', 'Personal Memories', '2026', 'Friendship, Celebration, Unforgettable Memories, Maxzene', 'images/friendship2.jpg')">
+            <div
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: center;">
+              <div style="border-radius: var(--radius-md); overflow: hidden; height: 380px; position: relative;">
+                <img src="images/friendship2.jpg" alt="Unforgettable Memories"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.85);">Unforgettable
+                  Memories</span>
+              </div>
+              <div>
+                <span class="badge"
+                  style="margin-bottom: 1rem; background: rgba(217, 70, 239, 0.2); color: #f0abfc; border-color: #e879f9;">Girl's
+                  Night Out</span>
+                <h4 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem;">Unforgettable Memories &
+                  Celebration</h4>
+                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem;">
+                  Vibrant party night out under club stage
+                  lights and music with close friends, sharing smiles, laughter, and high energy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROUP 4 (BOX 4): CAMPUS LIFE & SCHOOL DAYS -->
+        <div class="content-box" style="border-color: rgba(16, 185, 129, 0.45);">
+          <div class="content-box-header">
+            <div>
+              <span class="badge"
+                style="margin-bottom: 0.5rem; background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: #34d399;">
+                🎓 Campus Life & Student Days
+              </span>
+              <h3 style="font-size: 2rem; font-weight: 800;">Campus Life & School Days</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.35rem;">
+                Fun classroom selfie moments, smiles, and student memories with IT classmates in uniform.
+              </p>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600;">IT Student Life</span>
+          </div>
+
+          <!-- Featured Glass Box inside Box 4 -->
+          <div class="glass-card" style="padding: 2rem; cursor: pointer;"
+            onclick="openModal('School Days & Campus Memories', 'Friendship & Student Life', 'Fun and playful classroom moments with good friends during IT student days, creating unforgettable memories together.', 'Student Life', '2026', 'Friendship, Student Life, Campus, Classmates', 'images/friendship3.jpg')">
+            <div
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: center;">
+              <div style="border-radius: var(--radius-md); overflow: hidden; height: 380px; position: relative;">
+                <img src="images/friendship3.jpg" alt="School Days & Campus Memories"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <span class="badge"
+                  style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(5, 8, 15, 0.85);">Campus
+                  Life</span>
+              </div>
+              <div>
+                <span class="badge"
+                  style="margin-bottom: 1rem; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: #34d399;">Classroom
+                  Memories</span>
+                <h4 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem;">School Days & Classroom Selfie
+                </h4>
+                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem;">
+                  Fun and playful classroom selfie moments with close classmates in uniform during IT student days,
+                  creating unforgettable memories together.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED MEMORY VIDEO REEL -->
+        <div class="content-box" style="border-color: rgba(168, 85, 247, 0.45);">
+          <div class="content-box-header">
+            <div>
+              <span class="badge"
+                style="margin-bottom: 0.5rem; background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: #a855f7;">
+                🎬 Featured Video Highlight
+              </span>
+              <h3 style="font-size: 2rem; font-weight: 800;">My Cat</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.35rem;">
+                A special video capture of my cat.
+              </p>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600;">Snoowww</span>
+          </div>
+
+          <!-- Video Player Box -->
+          <div class="glass-card" style="padding: 1.5rem; border-radius: var(--radius-lg); overflow: hidden;">
+            <div
+              style="position: relative; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: #000; box-shadow: 0 12px 35px rgba(0,0,0,0.6);">
+              <video controls playsinline preload="metadata"
+                style="width: 100%; max-height: 520px; display: block; border-radius: var(--radius-md);">
+                <source src="IMG_7443.mov" type="video/mp4" />
+                <source src="IMG_7443.mov" type="video/quicktime" />
+                Your browser does not support HTML5 video playback.
+              </video>
+            </div>
+            <div
+              style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <h4 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem;">Snow Bata</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- 4. CONTACTS SECTION -->
+      <section id="section-contacts" class="page-section" style="padding-top: 2rem; padding-bottom: 4rem;">
+        <div class="content-box" style="margin-bottom: 2rem;">
+          <div class="content-box-header">
+            <div>
+              <span class="badge" style="margin-bottom: 0.5rem;">✉ Get In Touch</span>
+              <h2 style="font-size: 2.2rem; font-weight: 800;">Let's Connect</h2>
+              <p style="color: var(--text-muted); font-size: 0.98rem; margin-top: 0.35rem;">
+                Reach out directly via email, phone, or connect with me on Facebook and Instagram.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Clean Contact Cards -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.75rem;">
+
+            <!-- Email Card -->
+            <div class="glass-card"
+              style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div
+                  style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+                  <div
+                    style="width: 50px; height: 50px; border-radius: 14px; background: rgba(2, 132, 199, 0.15); display: flex; align-items: center; justify-content: center; color: #0284c7;">
+                    ✉
+                  </div>
+                  <button id="copy-btn-email" type="button"
+                    onclick="copyToClipboard('email', 'lofrancohoneylyth21@gmail.com')" class="btn btn-secondary"
+                    style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">
+                    Copy
+                  </button>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600; margin-bottom: 0.35rem;">Email
+                  Address</div>
+                <div style="font-size: 1.05rem; font-weight: 700; color: var(--text-main); word-break: break-all;">
+                  lofrancohoneylyth21@gmail.com</div>
+              </div>
+              <div
+                style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-glass); font-size: 0.8rem; color: #0284c7; font-weight: 600;">
+                <a href="mailto:lofrancohoneylyth21@gmail.com" style="color: inherit; text-decoration: none;">Send
+                  Direct Email →</a>
+              </div>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="glass-card"
+              style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div
+                  style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+                  <div
+                    style="width: 50px; height: 50px; border-radius: 14px; background: rgba(16, 185, 129, 0.15); display: flex; align-items: center; justify-content: center; color: #10b981;">
+                    📞
+                  </div>
+                  <button id="copy-btn-phone" type="button" onclick="copyToClipboard('phone', '09516108352')"
+                    class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">
+                    Copy
+                  </button>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600; margin-bottom: 0.35rem;">
+                  Direct Phone</div>
+                <div style="font-size: 1.05rem; font-weight: 700; color: var(--text-main);">+639516108352</div>
+              </div>
+              <div
+                style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-glass); font-size: 0.8rem; color: #10b981; font-weight: 600;">
+                <a href="tel:09516108352" style="color: inherit; text-decoration: none;">Call Directly →</a>
+              </div>
+            </div>
+
+            <!-- Facebook Card -->
+            <a href="https://www.facebook.com/share/1JJA8mSdjp/?mibextid=wwXIfr" target="_blank"
+              rel="noopener noreferrer" class="glass-card"
+              style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none;">
+              <div>
+                <div
+                  style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+                  <div
+                    style="width: 50px; height: 50px; border-radius: 14px; background: rgba(24, 119, 242, 0.15); display: flex; align-items: center; justify-content: center; color: #1877f2; font-weight: 800; font-size: 1.4rem;">
+                    f
+                  </div>
+                  <span class="badge" style="background: var(--bg-card); color: var(--accent-primary);">Visit ↗</span>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600; margin-bottom: 0.35rem;">
+                  Facebook Profile</div>
+                <div style="font-size: 1.05rem; font-weight: 700; color: var(--text-main);">Tom Honeylyth Lofranco</div>
+              </div>
+              <div
+                style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-glass); font-size: 0.8rem; color: #1877f2; font-weight: 600;">
+                facebook.com/TomHoneylythLofranco
+              </div>
+            </a>
+
+            <!-- Instagram Card -->
+            <a href="https://www.instagram.com/quietlyhoney?igsi=d2xoNHBvMTVpNXJs&utm_source=qr" target="_blank"
+              rel="noopener noreferrer" class="glass-card"
+              style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none;">
+              <div>
+                <div
+                  style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+                  <div
+                    style="width: 50px; height: 50px; border-radius: 14px; background: rgba(225, 48, 108, 0.15); display: flex; align-items: center; justify-content: center; color: #e1306c; font-weight: 800; font-size: 1.2rem;">
+                    📷
+                  </div>
+                  <span class="badge" style="background: var(--bg-card); color: var(--accent-primary);">Visit ↗</span>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600; margin-bottom: 0.35rem;">
+                  Instagram</div>
+                <div style="font-size: 1.05rem; font-weight: 700; color: var(--text-main);">@quietlyhoney</div>
+              </div>
+              <div
+                style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-glass); font-size: 0.8rem; color: #e1306c; font-weight: 600;">
+                instagram.com/quietlyhoney
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Music Widget -->
+  <button id="music-widget" type="button" class="music-widget" title="Play / Pause Music">
+    <svg id="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round" style="display: none; margin-left: 2px;">
+      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+    </svg>
+    <svg id="pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="4" width="4" height="16"></rect>
+      <rect x="14" y="4" width="4" height="16"></rect>
+    </svg>
+  </button>
+
+  <audio id="bg-audio" src="audio/moonbeams.mp3" loop></audio>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- Project Detail Lightbox Modal -->
+  <div id="project-modal" class="modal-overlay">
+    <div class="glass-card"
+      style="width: 100%; max-width: 750px; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative;">
+      <button id="modal-close" type="button"
+        style="position: absolute; top: 1.25rem; right: 1.25rem; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-glass); color: var(--text-main); cursor: pointer; font-size: 1.2rem;">✕</button>
+      <div style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: 1.5rem;">
+        <img id="modal-img" src="" alt="Project Detail"
+          style="width: 100%; max-height: 480px; object-fit: contain; background: #05080f;" />
+      </div>
+      <span id="modal-cat" class="badge" style="margin-bottom: 0.5rem;">Category</span>
+      <h2 id="modal-title" style="font-size: 1.8rem; font-weight: 800; margin: 0.5rem 0 1rem 0;">Project Title</h2>
+      <div
+        style="display: flex; gap: 1.5rem; margin-bottom: 1.25rem; color: var(--text-muted); font-size: 0.88rem; flex-wrap: wrap;">
+        <div>Client: <strong id="modal-client" style="color: var(--text-main);">Client Name</strong></div>
+        <div>Date: <strong id="modal-date" style="color: var(--text-main);">Date</strong></div>
+      </div>
+      <p id="modal-desc" style="color: var(--text-muted); line-height: 1.7; font-size: 0.98rem; margin-bottom: 1.5rem;">
+      </p>
+      <div style="margin-bottom: 1.5rem;">
+        <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--text-dim); margin-bottom: 0.5rem;">TAGS & TOOLS
+        </h4>
+        <div id="modal-tags" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+      </div>
+      <button type="button" onclick="document.getElementById('project-modal').classList.remove('open')"
+        class="btn btn-secondary">Close View</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer
+    style="border-top: 1px solid var(--border-glass); background: var(--bg-secondary); padding: 3.5rem 0 2rem 0; margin-top: 6rem; position: relative; z-index: 10;">
+    <div class="container">
+
+      <div
+        style="display: flex; align-items: center; justify-content: space-between; padding-top: 1.75rem; flex-wrap: wrap; gap: 1rem;">
+        <p style="color: var(--text-dim); font-size: 0.85rem;">
+          © 2026 TOM HONEYLYTH LOFRANCO. All Rights Reserved.
+        </p>
+        <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn btn-secondary"
+          style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          Back to top ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Standard JS script tag for file:// compatibility -->
+  <script src="script.js"></script>
+  <!-- React Floating Glass Bubbles & Orbit Ring Engine -->
+  <script src="react-bubbles.js"></script>
+</body>
+
+</html>
